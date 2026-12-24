@@ -1,7 +1,7 @@
 [project]
 name = "artificial-agents-indirect-reciprocity"
 version = "0.1.0"
-description = "Python port of the indirect reciprocity studies by Pires and Santos (2024)"
+description = "Python port of the indirect reciprocity studies by Pires and Santos (2024, 2025)"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 dependencies = [

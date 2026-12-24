@@ -6,7 +6,7 @@ import sys
 import numpy as np
 
 here = Path(__file__).resolve().parent
-sys.path.insert(0, str(here.parent / "src"))
+sys.path.insert(0, str(here.parent / "src" / "main_paper"))
 
 import simplex_plots as plots
 import simplex_study as study

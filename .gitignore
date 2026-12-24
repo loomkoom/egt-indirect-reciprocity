@@ -9,6 +9,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 
+# Saved results of the follow-up studies (punishment_stats.py)
+Plots/**/ResultsBackup/*.pkl
+
 # Local editor and operating system files
 .idea/
 .vscode/

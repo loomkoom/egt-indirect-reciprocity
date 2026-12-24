@@ -5,7 +5,7 @@ import sys
 import time
 
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(here), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(here), "src", "main_paper"))
 
 import utils
 from reputation_dynamics import *

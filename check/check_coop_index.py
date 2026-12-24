@@ -6,7 +6,7 @@ import time
 from multiprocessing import Pool
 
 here = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(os.path.dirname(here), "src"))
+sys.path.insert(0, os.path.join(os.path.dirname(here), "src", "main_paper"))
 
 import utils
 from strategy_dynamics import coop_index
