@@ -1,0 +1,13 @@
+Population Size = 100
+fixedAAreputations = False
+fixedAARep = G
+Imit AAs = [True, False]
+errorAssign = 0.01
+errorExecut = 0.01
+errorAssess = 0.01
+strengthOfSelection = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0]
+mutationChance = 0.01
+b = 2.0
+Fractions = [0.0, 0.04, 0.08, 0.12, 0.2, 0.4]
+Approximation Method = Average Rep State with Downsampling
+Population Sample Size = 25
