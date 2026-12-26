@@ -159,6 +159,27 @@ For example, if you set `foldername = "coop_run_1"` in `src/main_paper/cooperati
 
 After an error study, set `folder_title` in `src/main_paper/error_plots.py` to the study's `foldername` and run `python src/main_paper/error_plots.py` to generate one PNG per social norm.
 
+### Parameter notebook
+
+A starting example notebook can be found in [notebooks/parameters.ipynb](notebooks/parameters.ipynb).
+
+[notebooks/parameters.ipynb](notebooks/parameters.ipynb) plots the cooperation index for different numbers of AAs, strengths of selection (β) and benefits of cooperation (`b`). 
+
+All parameters are in one cell at the top. A full run takes about one minute with eight processes. 
+
+The notebook needs Jupyter, which is not in the project dependencies. With uv, run
+
+```sh
+uv run --with jupyterlab jupyter lab notebooks/parameters.ipynb
+```
+
+With pip or Conda, activate the environment, then run
+
+```sh
+python -m pip install jupyterlab
+jupyter lab notebooks/parameters.ipynb
+```
+
 ## Known issues
 
 This initial port preserves the following behaviors so the results can be compared with the Julia implementation.
@@ -168,6 +189,7 @@ This initial port preserves the following behaviors so the results can be compar
 | High | [The cooperation study](src/main_paper/cooperation_study.py#L96) appends five rows to the five bundled rows on the first default run. Both [coop_plots.py](src/main_paper/coop_plots.py#L61) and [coop_plots_makie.py](src/main_paper/coop_plots_makie.py#L38) then raise `IndexError` because they have only five norm labels. | Use a fresh study folder and point the plotting script at it. To plot the bundled data, skip the study and run the plotting script directly. |
 | Medium | [The gradient plot](src/main_paper/grad_disc_alld_study.py#L110) labels the horizontal axis “Fraction of Disc” but plots `nAllD / popsize`, as in Julia. | Read the x-axis as the fraction of AllD. On this edge the fraction of Disc is `1 - x`. |
 | Medium | [The error study](src/main_paper/error_study.py#L136) sets `fixedAAreputations` locally. The calculation still reads the global value `False`, as in Julia. The curves labelled “G FRSAs” therefore repeat the dynamic-reputation runs. | Do not use these curves as evidence for fixed Good reputations. This issue is specific to the error study. |
+| Medium | With a strength of selection (β) of 3 or more, the [stationary distribution solver](src/main_paper/utils.py#L52) can give wrong results without a warning. Under Stern-Judging with 4 AAs and β = 5 it gives a cooperation index of 0.67 instead of 0.04. | Keep β at 2 or below. The results there agree with a more accurate method (GTH elimination). The studies use 1.0. |
 | Low | [Groups without players](src/main_paper/reputation_dynamics.py#L198) count as one Good player after downsampling. | Using zero instead changes the cooperation index by at most about 0.01. |
 | Low | The strength of selection is [set to 1.0](src/main_paper/cooperation_study.py#L24) in every study. The paper does not give its value. | Mention the value when you report results. |
 | Low | The cost of cooperation is written as 1 in the [fitness functions](src/main_paper/strategy_dynamics.py#L79), as in the paper, and is not a parameter. | Read `b` as the benefit-to-cost ratio. |
