@@ -9,7 +9,7 @@ from strategy_dynamics import coop_index, empty_all_caches
 # We run the code for no AAs, some AAs with dynamic rep, and some G AAs.
 # It is then necessary to run error_plots to generate the plots
 
-foldername = "example_error_study"
+foldername = "example_error_study_fixed"
 
 popsize = 100  # Size of the population
 pop_sample = 25  # Size of population for reputation dynamics
@@ -82,7 +82,7 @@ def calculateErrors(norm_label: str, labelAAType: str, nAAs: int, index_AA: int,
         if errorType == 0:
             for error in fraction_errors:
                 message = f"running error calc SN={norm_label} AAs={labelAAType} errorType=ExecError errorVal={error}"
-                points.append((message, norm_to_study, nAAs, index_AA, errorAssess, error, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
+                points.append((message, norm_to_study, nAAs, index_AA, 0.0, error, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
             result_for_error = pool.starmap(calc_point, points, chunksize=1)
             utils.write_result_txt(results_path, AAsPop + ":" + norm_label + "_" + labelAAType + "ExecError", result_for_error)
 
@@ -91,7 +91,7 @@ def calculateErrors(norm_label: str, labelAAType: str, nAAs: int, index_AA: int,
             for error in fraction_errors:
                 message = f"running error calc SN={norm_label} AAs={labelAAType} errorType=AssignError errorVal={error}"
                 normWithError = utils.make_social_norm_error(norm_to_study, error)
-                points.append((message, normWithError, nAAs, index_AA, errorAssess, errorExecut, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
+                points.append((message, normWithError, nAAs, index_AA, 0.0, 0.0, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
             result_for_error = pool.starmap(calc_point, points, chunksize=1)
             utils.write_result_txt(results_path, AAsPop + ":" + norm_label + "_" + labelAAType + "AssignError", result_for_error)
 
@@ -99,13 +99,13 @@ def calculateErrors(norm_label: str, labelAAType: str, nAAs: int, index_AA: int,
         else:
             for error in fraction_errors:
                 message = f"running error calc SN={norm_label} AAs={labelAAType} errorType=AssessError errorVal={error}"
-                points.append((message, norm_to_study, nAAs, index_AA, error, errorExecut, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
+                points.append((message, norm_to_study, nAAs, index_AA, error, 0.0, fixedAAreputations, fixedAARep, popsize, pop_sample, canImitateAAs, b, mutationChance, strengthOfSelection))
             result_for_error = pool.starmap(calc_point, points, chunksize=1)
             utils.write_result_txt(results_path, AAsPop + ":" + norm_label + "_" + labelAAType + "AssessError", result_for_error)
 
 
 def plot_error_study():
-    global norm_to_study
+    global norm_to_study, fixedAAreputations
 
     folder_path = utils.make_plot_folder(foldername)
 
@@ -119,8 +119,6 @@ def plot_error_study():
             norm_label = norm_labels[n]
             for i in range(3):
                 nAAs = 0
-                # same as in the julia code: this is a local variable, calculateErrors still uses the
-                # fixedAAreputations = False from the top of the file, also for the FRAAs
                 fixedAAreputations = False
 
                 # First, calculate for no AAs

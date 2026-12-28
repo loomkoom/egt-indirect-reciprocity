@@ -15,7 +15,7 @@ axisTitles = ["Execution Error, ε", "Assignment Error, α", "Assessment Error, 
 lineTitles = ["A = 0", "A = 8 (FSAs)", "A = 8 (G FRSAs)"]
 
 # Set folder path
-folder_title = "example_error_study"
+folder_title = "example_error_study_fixed"
 
 fractions = utils.parse_float32_array(utils.getParameterValue("Plots/" + folder_title, "Error Fractions"))
 
