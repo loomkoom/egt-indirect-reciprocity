@@ -1,0 +1,12 @@
+Population Size = 100
+Imit AAs = [True, False]
+errorAssign = 0.01
+errorExecut = 0.01
+errorAssess = 0.01
+strengthOfSelection = 1.0
+mutationChance = 0.01
+b = 2.0
+Good AAs = [0, 1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64]
+Bad AAs = [0, 1, 2, 3, 4, 6, 8, 12, 16, 20, 24, 32, 40]
+Approximation Method = Average Rep State with Downsampling
+Population Sample Size = 25
