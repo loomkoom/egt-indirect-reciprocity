@@ -1,0 +1,14 @@
+Population Size = 100
+fixedAAreputations = False
+fixedAARep = G
+Imit AAs = [True, False]
+errorAssign = 0.01
+errorExecut = 0.01
+errorAssess = 0.01
+strengthOfSelection = 1.0
+mutationChances = [0.001, 0.005, 0.01, 0.05, 0.1]
+b = 2.0
+Fractions = [0.0, 0.04, 0.08, 0.12, 0.2, 0.4]
+Repeats = {'Stern-Judging': 3}
+Approximation Method = Average Rep State with Downsampling
+Population Sample Size = 25
