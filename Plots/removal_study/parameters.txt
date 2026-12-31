@@ -1,0 +1,14 @@
+Population with AAs = 100
+Disc AAs = [2, 4, 8]
+Stay times = [10, 25, 50, 100, 200, 400, 1000]
+Generations after removal = 400
+Series AAs = 8
+Series stay = 100
+Imitate AAs = True
+errorAssign = 0.01
+errorAssess = 0.01
+errorExecut = 0.01
+mutationChance = 0.01
+strengthOfSelection = 1.0
+b = 2.0
+Population sample size = 25
