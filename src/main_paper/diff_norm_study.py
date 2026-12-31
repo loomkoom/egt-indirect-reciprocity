@@ -10,7 +10,7 @@ from reputation_dynamics_diff_norms import two_norms
 # Copy of norm_study.py, for AAs that are judged by a different social norm than the humans.
 # It is then necessary to run diff_norm_plots to generate the plots
 
-# CHANGED: new folder name, so the results of norm_study are not touched
+# CHANGED: new folder name, so the results of norm_study aren't touched
 foldername = "diff_norm_study"
 
 popsize = 100  # Size of the population
